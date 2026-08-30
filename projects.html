@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects & Case Studies | Michael Lind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #131c2e;
+      --bg-card: #182338;
+      --bg-card-hover: #1f2e48;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-rgb: 56, 189, 248;
+      --accent-hover: #0284c7;
+      --border: #23334d;
+      --border-focus: #38bdf8;
+      --badge-bg: #0f172a;
+      --code-bg: #090d16;
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --accent: #0284c7;
+      --accent-rgb: 2, 132, 199;
+      --accent-hover: #0369a1;
+      --border: #e2e8f0;
+      --border-focus: #0284c7;
+      --badge-bg: #f1f5f9;
+      --code-bg: #f8fafc;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: var(--transition);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--accent);
+    }
+
+    .theme-toggle {
+      background: var(--badge-bg);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+    }
+
+    main {
+      flex: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 5rem;
+      width: 100%;
+    }
+
+    .page-header {
+      margin-bottom: 3rem;
+    }
+
+    .page-header .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-header h1 {
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 1rem;
+    }
+
+    .page-header p {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 800px;
+    }
+
+    /* Controls */
+    .controls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .search-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem 0.75rem 2.75rem;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-input:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.15);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .filters-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .filter-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #0b0f19;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Featured Project Spotlight */
+    .featured-banner {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.08) 0%, rgba(30, 41, 59, 0.4) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 16px;
+      padding: 2.5rem;
+      margin-bottom: 3.5rem;
+      position: relative;
+    }
+
+    .featured-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 1rem;
+    }
+
+    .featured-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .featured-summary {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 850px;
+      margin-bottom: 1.5rem;
+    }
+
+    .featured-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .metric-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+    }
+
+    .metric-val {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .metric-desc {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    /* Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .project-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      background-color: var(--bg-card-hover);
+      box-shadow: var(--shadow);
+    }
+
+    .card-top {
+      margin-bottom: 1.5rem;
+    }
+
+    .project-category {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .highlights-list {
+      list-style: none;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .highlights-list li {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .highlights-list li::before {
+      content: '▹';
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .tags-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tech-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      background-color: var(--badge-bg);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      color: var(--text-secondary);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: var(--transition);
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .btn-link:hover {
+      color: var(--accent-hover);
+      transform: translateX(3px);
+    }
+
+    .btn-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 800px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 2.5rem;
+      position: relative;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: var(--transition);
+    }
+
+    .modal-close:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .modal-body h3 {
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-body .modal-subtitle {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-section h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .modal-section p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .code-snippet {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: #38bdf8;
+      overflow-x: auto;
+      margin: 0.75rem 0;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background-color: var(--bg-secondary);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      .featured-metrics {
+        grid-template-columns: 1fr;
+      }
+      .controls-panel {
+        padding: 1rem;
+      }
+      .modal-content {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">Michael<span>.Lind</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html" class="active">Projects</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#education">Education</a>
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">Theme: Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="eyebrow">// Portfolio & Case Studies</div>
+      <h1>Technical & Academic Projects</h1>
+      <p>A comprehensive inventory of interactive game systems, UI/UX architecture, mobile software, and AI automation tooling.</p>
+    </section>
+
+    <!-- Featured Spotlight -->
+    <section class="featured-banner">
+      <div class="featured-badge">★ Featured Academic Case Study • Unity 6 / C#</div>
+      <h2 class="featured-title">Big Biz Tycoon (2002) UI Redesign & Engine Architecture</h2>
+      <p class="featured-summary">
+        Modernized the high-friction interface of the classic 2002 business management simulation. Developed an accessible dual-theme system in Unity 6 (Modern SaaS Enterprise vs. Y2K Retro Windows 95 GUI) that centralizes financial metrics, eliminates navigational friction, and restructures candidate recruitment into an intuitive Employee ID layout.
+      </p>
+      <div class="featured-metrics">
+        <div class="metric-card">
+          <div class="metric-val">64</div>
+          <div class="metric-desc">Custom Vector & Pixel Sprites Integrated</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">Dual-Theme</div>
+          <div class="metric-desc">Runtime SaaS & Win95 GUI Switching</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">9-Slice</div>
+          <div class="metric-desc">Modal Window Frame Scaling Architecture</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">100% TMP</div>
+          <div class="metric-desc">TextMeshPro Standardized Typography</div>
+        </div>
+      </div>
+      <div class="tags-container">
+        <span class="tech-tag">Unity 6000.5.4f1</span>
+        <span class="tech-tag">C# Runtime Scripts</span>
+        <span class="tech-tag">TextMeshPro</span>
+        <span class="tech-tag">9-Slice Slicing</span>
+        <span class="tech-tag">Usability Testing</span>
+        <span class="tech-tag">GMAP 112 / 211</span>
+      </div>
+      <button class="btn-link" onclick="openModal('modal-bigbiz')">Read Full Case Study & Technical Architecture &rarr;</button>
+    </section>
+
+    <!-- Controls -->
+    <div class="controls-panel">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="projectSearch" class="search-input" placeholder="Search projects by keyword, engine, or language (e.g., Unity, Python, Kotlin, JSON)..." oninput="filterAndSearchProjects()" />
+      </div>
+      <div class="filters-wrapper">
+        <span class="filter-label">Filter by:</span>
+        <button class="filter-btn active" data-filter="all" onclick="setCategoryFilter('all')">All Projects</button>
+        <button class="filter-btn" data-filter="game-ui" onclick="setCategoryFilter('game-ui')">Game Design & UI/UX</button>
+        <button class="filter-btn" data-filter="systems-ai" onclick="setCategoryFilter('systems-ai')">AI & Systems</button>
+        <button class="filter-btn" data-filter="mobile-dev" onclick="setCategoryFilter('mobile-dev')">Mobile & Software</button>
+        <button class="filter-btn" data-filter="infra-tools" onclick="setCategoryFilter('infra-tools')">Infrastructure & Audio</button>
+      </div>
+    </div>
+
+    <!-- Grid -->
+    <div class="projects-grid" id="projectsContainer">
+
+      <!-- Card 1: Big Biz Tycoon -->
+      <article class="project-card" data-category="game-ui" data-keywords="unity c# ui ux big biz tycoon retro windows 95 saas figma textmeshpro sprites">
+        <div class="card-top">
+          <div class="project-category">Game UI/UX • Unity 6 / C#</div>
+          <h3>Big Biz Tycoon UI Redesign</h3>
+          <p>Complete ergonomic overhaul of a 2002 tycoon simulation into an accessible dual-theme interface with tactile button scaling and modal navigation.</p>
+          <ul class="highlights-list">
+            <li>Engineered <code>UIThemeController.cs</code> for dynamic color and sprite swaps.</li>
+            <li>Created 64 custom UI sprites and 9-slice sliced modal frames.</li>
+            <li>Conducted formal usability testing with target analytical personas.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="tags-container">
+            <span class="tech-tag">Unity 6</span>
+            <span class="tech-tag">C#</span>
+            <span class="tech-tag">UI/UX Audit</span>
+            <span class="tech-tag">Figma</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-link" onclick="openModal('modal-bigbiz')">Case Study &rarr;</button>
+            <span class="btn-status">Active / 92%</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2: Divine Insight -->
+      <article class="project-card" data-category="game-ui" data-keywords="javascript json python web audio api tarot cards shattered fate digital divine insight">
+        <div class="card-top">
+          <div class="project-category">Interactive Data Engine • JS / Web</div>
+          <h3>Digital Divine Insight & Shattered Fate</h3>
+          <p>Interactive tarot reading engine and card game featuring normalized 78-card JSON dictionaries and weighted tag calculation formulas.</p>
+          <ul class="highlights-list">
+            <li>Implemented weighted tag-matching scoring logic for dynamic interpretations.</li>
+            <li>Automated card asset generation pipelines using Python and Pillow.</li>
+            <li>Built immersive ambient soundscapes with the Web Audio API.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="tags-container">
+            <span class="tech-tag">JavaScript</span>
+            <span class="tech-tag">JSON Schema</span>
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Web Audio API</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-link" onclick="openModal('modal-divine')">Architecture &rarr;</button>
+            <span class="btn-status">Active</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3: OmniSolve OS -->
+      <article class="project-card" data-category="systems-ai" data-keywords="python ai multi-agent llm ollama systemd linux daemon terminal omnisolve">
+        <div class="card-top">
+          <div class="project-category">AI Orchestration • Python / Linux</div>
+          <h3>OmniSolve OS</h3>
+          <p>Modular multi-agent task orchestration framework built on a disk-is-source-of-truth architecture and local LLM integration.</p>
+          <ul class="highlights-list">
+            <li>Integrated local Ollama inference models for private offline execution.</li>
+            <li>Designed background execution daemons managed via Linux systemd.</li>
+            <li>Implemented automated thermal telemetry and hardware monitoring.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="tags-container">
+            <span class="tech-tag">Python 3</span>
+            <span class="tech-tag">Ollama LLMs</span>
+            <span class="tech-tag">systemd</span>
+            <span class="tech-tag">Multi-Agent</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-link" onclick="openModal('modal-omnisolve')">System Design &rarr;</button>
+            <span class="btn-status">Active</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4: Truck Tracker -->
+      <article class="project-card" data-category="mobile-dev" data-keywords="android kotlin jetpack compose room database sqlite mobile csv fleet truck tracker">
+        <div class="card-top">
+          <div class="project-category">Mobile Engineering • Android / Kotlin</div>
+          <h3>Truck Tracker Fleet Manager</h3>
+          <p>Native Android application designed for fleet logistics management, relational logging, and local data persistence.</p>
+          <ul class="highlights-list">
+            <li>Built declarative UI screens utilizing Android Jetpack Compose.</li>
+            <li>Implemented SQLite relational persistence using Room Database DAOs.</li>
+            <li>Integrated voice-to-text input filters and automated CSV data export.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="tags-container">
+            <span class="tech-tag">Kotlin</span>
+            <span class="tech-tag">Jetpack Compose</span>
+            <span class="tech-tag">Room DB</span>
+            <span class="tech-tag">Coroutines</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-link" onclick="openModal('modal-truck')">Details &rarr;</button>
+            <span class="btn-status">Completed</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 5: Arcane Alignment -->
+      <article class="project-card" data-category="game-ui" data-keywords="godot 4 gdscript pygame 2d puzzle grid tilemaps arcane alignment game design">
+        <div class="card-top">
+          <div class="project-category">Game Development • Godot 4 / GDScript</div>
+          <h3>Arcane Alignment</h3>
+          <p>2D mystical grid-shifting puzzle game exploring tilemap mechanics, state machines, and progressive difficulty curves.</p>
+          <ul class="highlights-list">
+            <li>Developed modular grid controller scripts in GDScript and Pygame.</li>
+            <li>Crafted original pixel art tile sets and visual feedback animations.</li>
+            <li>Authored complete Game Design Document (GDD) and level pacing maps.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="tags-container">
+            <span class="tech-tag">Godot 4</span>
+            <span class="tech-tag">GDScript</span>
+            <span class="tech-tag">Pygame</span>
+            <span class="tech-tag">Tilemaps</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-link" onclick="openModal('modal-arcane')">GDD & Mechanics &rarr;</button>
+            <span class="btn-status">Prototype</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 6: Homelab -->
+      <article class="project-card" data-category="infra-tools" data-keywords="ubuntu server docker portainer tailscale samba ssh homelab hardware network linux">
+        <div class="card-top">
+          <div class="project-category">Infrastructure • Ubuntu / Networking</div>
+          <h3>Homelab "Mainframe" Server</h3>
+          <p>Dedicated headless HP EliteDesk 800 G1 server configured for continuous internal network hosting and local AI computation.</p>
+          <ul class="highlights-list">
+            <li>Configured Tailscale encrypted mesh VPN for secure remote access.</li>
+            <li>Managed multi-container workloads via Docker and Portainer.</li>
+            <li>Automated fstab drive mounts for 10TB external network storage.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="tags-container">
+            <span class="tech-tag">Ubuntu Server</span>
+            <span class="tech-tag">Tailscale VPN</span>
+            <span class="tech-tag">Docker</span>
+            <span class="tech-tag">Samba</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-link" onclick="openModal('modal-homelab')">Spec Sheet &rarr;</button>
+            <span class="btn-status">24/7 Uptime</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 7: SysChat & TaskManager -->
+      <article class="project-card" data-category="mobile-dev" data-keywords="python pyautogui tkinter cli task manager automation desktop tool">
+        <div class="card-top">
+          <div class="project-category">Desktop Automation • Python / GUI</div>
+          <h3>SysChat & TaskManager</h3>
+          <p>Desktop automation and productivity ecosystem featuring automated UI interaction routines and an animated sprite task board.</p>
+          <ul class="highlights-list">
+            <li>Streamlined repetitive data workflows with PyAutoGUI macros.</li>
+            <li>Created a custom Tkinter interface with recurring JSON persistence.</li>
+            <li>Integrated custom companion pixel art sprite animations.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="tags-container">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">PyAutoGUI</span>
+            <span class="tech-tag">Tkinter</span>
+            <span class="tech-tag">JSON Store</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-link" onclick="openModal('modal-syschat')">Overview &rarr;</button>
+            <span class="btn-status">Completed</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 8: FFVIII Audio -->
+      <article class="project-card" data-category="infra-tools" data-keywords="audio foley sound design adobe audition mixing final fantasy video trailer">
+        <div class="card-top">
+          <div class="project-category">Game Audio • Adobe Audition / Sound Design</div>
+          <h3>FFVIII Trailer Audio Re-Engineering</h3>
+          <p>Complete academic audio overhaul and Foley reconstruction for a cinematic game trailer, focusing on dynamic mixing and spatial presence.</p>
+          <ul class="highlights-list">
+            <li>Cataloged structured sound cue inventories and Foley spot sheets.</li>
+            <li>Engineered multi-bus track hierarchies with low-pass frequency carving.</li>
+            <li>Implemented precise J-cut audio transitions to heighten narrative impact.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="tags-container">
+            <span class="tech-tag">Adobe Audition</span>
+            <span class="tech-tag">Foley Design</span>
+            <span class="tech-tag">Audio Mixing</span>
+            <span class="tech-tag">Sound Cues</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-link" onclick="openModal('modal-audio')">Audio Breakdown &rarr;</button>
+            <span class="btn-status">Completed</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- Modals -->
+  <div class="modal-overlay" id="modal-bigbiz" onclick="closeModalOnOutsideClick(event, 'modal-bigbiz')">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('modal-bigbiz')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-subtitle">// Game UI/UX Case Study • Drexel University (GMAP 112/211)</div>
+        <h3>Big Biz Tycoon (2002) UI Modernization</h3>
+        <div class="modal-section">
+          <h4>The Design Challenge</h4>
+          <p>The original 2002 release suffered from severe cognitive friction: unlabelled 16×16 icons, illegible candidate stat bars, and a fragmented status bar that forced users to navigate multiple obscure menus just to view basic financial indicators.</p>
+        </div>
+        <div class="modal-section">
+          <h4>The Architectural Solution</h4>
+          <p>Designed a unified HUD and modal architecture tailored to the <strong>Analytical Optimizer</strong> player persona:</p>
+          <ul class="highlights-list">
+            <li><strong>Persistent Zoned Dashboard:</strong> Centralized CEO status, liquid capital, scenario goals, and time controls into a cohesive bottom bar.</li>
+            <li><strong>Split-Window Recruitment Modal:</strong> Maintained background gameplay context while dividing the hiring screen into a left roster and right Employee ID card.</li>
+            <li><strong>Dual-Theme Runtime Controller:</strong> Built <code>UIThemeController.cs</code> allowing instant toggling between Modern SaaS (Roboto, flat line icons) and Retro Windows 95 (VT323 pixel font, beveled borders).</li>
+          </ul>
+        </div>
+        <div class="modal-section">
+          <h4>Unity 6 C# Implementation</h4>
+          <div class="code-snippet">
+public class TactileUIButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler {
+    private Vector3 defaultScale;
+    public float depressScale = 0.95f;
+
+    void Awake() => defaultScale = transform.localScale;
+    public void OnPointerDown(PointerEventData eventData) => transform.localScale = defaultScale * depressScale;
+    public void OnPointerUp(PointerEventData eventData) => transform.localScale = defaultScale;
+}
+          </div>
+        </div>
+        <div class="modal-section">
+          <h4>Deliverables & Rubric Verification</h4>
+          <p>Full 1920×1080 canvas scalability, 64 custom sprites, 9-slice panel insets (<code>Modal_WindowFrame_SLICED</code>), and 100% TextMeshPro standardization.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-divine" onclick="closeModalOnOutsideClick(event, 'modal-divine')">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('modal-divine')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-subtitle">// Interactive Data Architecture • JavaScript / JSON Schema</div>
+        <h3>Digital Divine Insight & Shattered Fate Engine</h3>
+        <div class="modal-section">
+          <h4>Core Objective</h4>
+          <p>An interactive card interpretation application utilizing a <strong>Disk-as-Source-of-Truth</strong> architecture to provide contextual card readings through a weighted tag-based scoring algorithm.</p>
+        </div>
+        <div class="modal-section">
+          <h4>The Scoring Algorithm</h4>
+          <div class="code-snippet">
+Score = (BaseValue * Orientation) + Σ (TagWeight * ContextMatch)
+// High scores (> 4) trigger a "Dominant Insight" override
+          </div>
+        </div>
+        <div class="modal-section">
+          <h4>78-Card Normalized Schema (<code>deck-data.json</code>)</h4>
+          <p>Each card contains structured metadata including Arcana type, astrological correspondences, positional weights (Past, Obstacle, Present, Future), and weighted contextual tags.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-omnisolve" onclick="closeModalOnOutsideClick(event, 'modal-omnisolve')">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('modal-omnisolve')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-subtitle">// Multi-Agent Systems • Python / Linux</div>
+        <h3>OmniSolve OS Multi-Agent Orchestrator</h3>
+        <div class="modal-section">
+          <h4>System Overview</h4>
+          <p>A multi-agent AI orchestration environment designed to run autonomously on local workstations and server hardware without cloud dependency.</p>
+        </div>
+        <div class="modal-section">
+          <h4>Key Technical Components</h4>
+          <ul class="highlights-list">
+            <li><strong>Disk-is-Source-of-Truth:</strong> State management relies strictly on validated file-system checkpoints rather than ephemeral in-memory state.</li>
+            <li><strong>Local LLM Integration:</strong> Interfaces with local Ollama endpoints for deterministic offline inference.</li>
+            <li><strong>Daemon Persistence:</strong> Runs as a resilient Linux systemd background service with automated thermal throttling and crash recovery.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-truck" onclick="closeModalOnOutsideClick(event, 'modal-truck')">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('modal-truck')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-subtitle">// Mobile Engineering • Android / Kotlin</div>
+        <h3>Truck Tracker Fleet Management App</h3>
+        <div class="modal-section">
+          <h4>Architecture</h4>
+          <p>Engineered with modern Android Jetpack libraries using an MVVM pattern. Features Room SQLite persistence, Kotlin Coroutines for asynchronous DB operations, Jetpack Compose UI, and rapid CSV export for dispatch log records.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-arcane" onclick="closeModalOnOutsideClick(event, 'modal-arcane')">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('modal-arcane')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-subtitle">// Game Design • Godot 4 / GDScript</div>
+        <h3>Arcane Alignment (2D Puzzle Game)</h3>
+        <div class="modal-section">
+          <h4>Mechanics & Architecture</h4>
+          <p>Built with Godot 4, featuring modular grid-shifting controllers, custom tilemap layer logic, turn-count solvers, and particle effects for mystical visual feedback.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-homelab" onclick="closeModalOnOutsideClick(event, 'modal-homelab')">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('modal-homelab')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-subtitle">// Systems Administration • Ubuntu Server</div>
+        <h3>Dedicated Homelab Server ("Mainframe")</h3>
+        <div class="modal-section">
+          <h4>Specifications</h4>
+          <p>HP EliteDesk 800 G1 running headless Ubuntu Server. Configured with Tailscale mesh VPN for secure peer-to-peer tunnels, Docker/Portainer for container management, 10TB external storage via Samba shares, and local LLM hosting.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-syschat" onclick="closeModalOnOutsideClick(event, 'modal-syschat')">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('modal-syschat')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-subtitle">// Desktop Tooling • Python / PyAutoGUI</div>
+        <h3>SysChat & TaskManager Tooling</h3>
+        <div class="modal-section">
+          <h4>Features</h4>
+          <p>Automated desktop assistant built in Python using PyAutoGUI for UI macro workflows and a custom Tkinter task management dashboard backed by JSON state persistence.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-audio" onclick="closeModalOnOutsideClick(event, 'modal-audio')">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('modal-audio')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-subtitle">// Game Audio • Adobe Audition</div>
+        <h3>Final Fantasy VIII Video Trailer Audio Re-Engineering</h3>
+        <div class="modal-section">
+          <h4>Sound Design Breakdown</h4>
+          <p>Developed a full Foley spot sheet and reconstructed the cinematic audio experience using Adobe Audition. Implemented multitrack bus routing, low-pass filter frequency carving, and J-cut transition timing.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Michael Lind. Portfolio designed for Game Design, Technical Systems & Software Engineering.</p>
+  </footer>
+
+  <script>
+    let activeCategory = 'all';
+
+    function setCategoryFilter(category) {
+      activeCategory = category;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-filter') === category);
+      });
+      filterAndSearchProjects();
+    }
+
+    function filterAndSearchProjects() {
+      const searchTerm = document.getElementById('projectSearch').value.toLowerCase().trim();
+      const cards = document.querySelectorAll('.project-card');
+
+      cards.forEach(card => {
+        const category = card.getAttribute('data-category');
+        const keywords = card.getAttribute('data-keywords') || '';
+        const cardText = card.innerText.toLowerCase();
+
+        const matchesCategory = (activeCategory === 'all' || category === activeCategory);
+        const matchesSearch = searchTerm === '' || cardText.includes(searchTerm) || keywords.includes(searchTerm);
+
+        if (matchesCategory && matchesSearch) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function openModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    function closeModalOnOutsideClick(event, modalId) {
+      if (event.target.id === modalId) {
+        closeModal(modalId);
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-overlay.active').forEach(modal => {
+          modal.classList.remove('active');
+        });
+        document.body.style.overflow = 'auto';
+      }
+    });
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      
+      if (isDark) {
+        html.setAttribute('data-theme', 'light');
+        themeBtn.textContent = 'Theme: Light';
+      } else {
+        html.setAttribute('data-theme', 'dark');
+        themeBtn.textContent = 'Theme: Dark';
+      }
+    }
+  </script>
+</body>
+</html>

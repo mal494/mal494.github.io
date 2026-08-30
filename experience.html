@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Professional Experience & Education | Michael Lind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #131c2e;
+      --bg-card: #182338;
+      --bg-card-hover: #1f2e48;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-rgb: 56, 189, 248;
+      --accent-hover: #0284c7;
+      --border: #23334d;
+      --border-focus: #38bdf8;
+      --badge-bg: #0f172a;
+      --badge-border: #23334d;
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --accent: #0284c7;
+      --accent-rgb: 2, 132, 199;
+      --accent-hover: #0369a1;
+      --border: #e2e8f0;
+      --border-focus: #0284c7;
+      --badge-bg: #f1f5f9;
+      --badge-border: #cbd5e1;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: var(--transition);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--accent);
+    }
+
+    .theme-toggle {
+      background: var(--badge-bg);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+    }
+
+    main {
+      flex: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 5rem;
+      width: 100%;
+    }
+
+    .page-header {
+      margin-bottom: 3rem;
+    }
+
+    .page-header .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-header h1 {
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 1rem;
+    }
+
+    .page-header p {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 800px;
+    }
+
+    .persona-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .persona-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .persona-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .persona-buttons {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .persona-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .persona-btn.active, .persona-btn:hover {
+      background: var(--accent);
+      color: #0b0f19;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .persona-content {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-title span {
+      color: var(--accent);
+    }
+
+    .experience-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      position: relative;
+      margin-bottom: 4rem;
+    }
+
+    .experience-timeline::before {
+      content: '';
+      position: absolute;
+      left: 1.25rem;
+      top: 1rem;
+      bottom: 1rem;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .timeline-card {
+      position: relative;
+      margin-left: 3rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      transition: var(--transition);
+    }
+
+    .timeline-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+      box-shadow: var(--shadow);
+    }
+
+    .timeline-node {
+      position: absolute;
+      left: -2.35rem;
+      top: 1.75rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      border: 4px solid var(--bg-primary);
+      z-index: 2;
+    }
+
+    .role-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .role-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .role-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--accent);
+      background: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .company-name {
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .role-location {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .responsibilities-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .responsibilities-list li {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+
+    .responsibilities-list li::before {
+      content: '▹';
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      background: var(--badge-bg);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      color: var(--text-secondary);
+    }
+
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.75rem;
+      margin-bottom: 4rem;
+    }
+
+    .edu-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    .edu-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+      box-shadow: var(--shadow);
+    }
+
+    .edu-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .edu-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .edu-inst {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.75rem;
+    }
+
+    .edu-details {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .civic-card {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.05) 0%, rgba(19, 28, 46, 0.6) 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .civic-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .civic-header h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .civic-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+
+    .civic-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background-color: var(--bg-secondary);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .experience-timeline::before {
+        left: 0.75rem;
+      }
+      .timeline-card {
+        margin-left: 2rem;
+        padding: 1.5rem;
+      }
+      .timeline-node {
+        left: -1.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">Michael<span>.Lind</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="skills.html">Skills</a>
+        <a href="experience.html" class="active">Experience</a>
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">Theme: Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="eyebrow">// Professional Background & Milestones</div>
+      <h1>Experience & Academic Path</h1>
+      <p>Operational technical support, market data analytics, e-commerce logistics management, and formal computer science & game design education.</p>
+    </section>
+
+    <!-- Persona Focus Switcher -->
+    <div class="persona-box">
+      <div class="persona-header">
+        <span class="persona-title">Select Focus Summary:</span>
+        <div class="persona-buttons">
+          <button class="persona-btn active" onclick="setSummary('systems')">IT & Systems Focus</button>
+          <button class="persona-btn" onclick="setSummary('data')">Data & Software Focus</button>
+          <button class="persona-btn" onclick="setSummary('ops')">Operations & Logistics Focus</button>
+        </div>
+      </div>
+      <div class="persona-content" id="summaryText">
+        Detail-oriented Systems & Operations specialist with an A.S. in Computer Science and foundational expertise in cross-platform hardware/software troubleshooting. Combines disciplined problem-solving, rapid incident triage, and clear communication to configure local server environments and support mission-critical infrastructure.
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <h2 class="section-title"><span>01.</span> Professional Experience</h2>
+    <div class="experience-timeline">
+
+      <article class="timeline-card">
+        <div class="timeline-node"></div>
+        <div class="role-header">
+          <h3 class="role-title">Front Desk Assistant & Operational Support</h3>
+          <span class="role-date">Jan 2026 – Present</span>
+        </div>
+        <div class="company-name">Drexel University — Antoinette Westphal College of Media Arts & Design</div>
+        <div class="role-location">📍 Philadelphia, PA • On-site</div>
+        <ul class="responsibilities-list">
+          <li>Serve as the primary technical and administrative support contact for faculty, students, and executive staff, managing 50+ high-volume communications daily.</li>
+          <li>Perform rapid on-site troubleshooting for shared workstations, office equipment, printer networks, and account access issues.</li>
+          <li>Triage urgent operational requests and maintain detailed daily administrative logs to prioritize college-wide incidents.</li>
+        </ul>
+        <div class="skill-pills">
+          <span class="pill">Hardware Diagnostics</span>
+          <span class="pill">Printer Networks</span>
+          <span class="pill">Incident Triage</span>
+          <span class="pill">Executive Administration</span>
+        </div>
+      </article>
+
+      <article class="timeline-card">
+        <div class="timeline-node"></div>
+        <div class="role-header">
+          <h3 class="role-title">Market Researcher</h3>
+          <span class="role-date">Jan 2026 – Present</span>
+        </div>
+        <div class="company-name">AscentUP / Ascent Funding</div>
+        <div class="role-location">📍 Remote / Philadelphia, PA</div>
+        <ul class="responsibilities-list">
+          <li>Selected for a competitive market analytics initiative; analyzed complex multi-variable datasets to evaluate financial product performance and user engagement.</li>
+          <li>Collaborated in structured agile team sprints to synthesize raw data into clear, actionable technical briefings and executive summaries.</li>
+          <li>Utilized advanced spreadsheet models to validate data integrity and track cross-platform engagement metrics.</li>
+        </ul>
+        <div class="skill-pills">
+          <span class="pill">Quantitative Data Modeling</span>
+          <span class="pill">Agile Sprints</span>
+          <span class="pill">Market Analytics</span>
+          <span class="pill">Executive Briefings</span>
+        </div>
+      </article>
+
+      <article class="timeline-card">
+        <div class="timeline-node"></div>
+        <div class="role-header">
+          <h3 class="role-title">Operations & E-Commerce Business Manager</h3>
+          <span class="role-date">2024 – Present</span>
+        </div>
+        <div class="company-name">Finders Keepers Finds</div>
+        <div class="role-location">📍 Philadelphia, PA</div>
+        <ul class="responsibilities-list">
+          <li>Manage end-to-end digital logistics, real-time inventory databases, and multi-channel fulfillment operations under strict dispatch timelines.</li>
+          <li>Deliver analytical customer support to resolve complex supply chain bottlenecks, tracking discrepancies, and payment exceptions under strict SLAs, maintaining 100% on-time fulfillment.</li>
+        </ul>
+        <div class="skill-pills">
+          <span class="pill">Digital Logistics</span>
+          <span class="pill">Inventory Databases</span>
+          <span class="pill">SLA Compliance</span>
+          <span class="pill">Supply Chain Management</span>
+        </div>
+      </article>
+
+      <article class="timeline-card">
+        <div class="timeline-node"></div>
+        <div class="role-header">
+          <h3 class="role-title">Freelance IT Services & Systems Specialist</h3>
+          <span class="role-date">2025 – 2026</span>
+        </div>
+        <div class="company-name">Independent Contractor</div>
+        <div class="role-location">📍 Philadelphia, PA</div>
+        <ul class="responsibilities-list">
+          <li>Provided comprehensive freelance IT support, configuring network file sharing, remote access tunnels (Tailscale VPN), and custom hardware deployments.</li>
+          <li>Orchestrated local LLM pipelines (Ollama) and automated terminal assistant environments for optimized digital workflows.</li>
+        </ul>
+        <div class="skill-pills">
+          <span class="pill">Tailscale Mesh VPN</span>
+          <span class="pill">Ubuntu Server</span>
+          <span class="pill">Ollama LLMs</span>
+          <span class="pill">Samba Shares</span>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Education -->
+    <h2 class="section-title"><span>02.</span> Higher Education & Credentials</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div>
+          <div class="edu-date">Expected Graduation: June 2029</div>
+          <h3>Bachelor of Science in Game Design and Production</h3>
+          <div class="edu-inst">Drexel University (Antoinette Westphal College)</div>
+          <p class="edu-details">
+            Condensed 4-year curriculum with 1 professional co-op. Specialized focus on Technical Systems, Logic Architecture, and User Interface Engineering.
+          </p>
+        </div>
+      </div>
+
+      <div class="edu-card">
+        <div>
+          <div class="edu-date">Conferred May 2025 • GPA: 3.8 / 4.0</div>
+          <h3>Associate of Science in Computer Science</h3>
+          <div class="edu-inst">Community College of Philadelphia</div>
+          <p class="edu-details">
+            Core Coursework: Data Structures & Algorithms, Computer Architecture, Operating Systems Concepts, Relational Database Management, Discrete Mathematics.
+          </p>
+        </div>
+      </div>
+
+      <div class="edu-card">
+        <div>
+          <div class="edu-date">Conferred 2015 • GPA: 4.0 / 4.0</div>
+          <h3>Dental Assisting Certificate</h3>
+          <div class="edu-inst">Everest Institute</div>
+          <p class="edu-details">
+            Rigorous clinical training emphasizing sterile operational standards, precise patient data logging, and high-reliability teamwork.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Civic Action -->
+    <h2 class="section-title"><span>03.</span> Civic Engagement & Community Action</h2>
+    <div class="civic-card">
+      <div class="civic-header">
+        <h3>Philly House Guest Meal Service & Social Issue Proposal</h3>
+        <span class="civic-date">August 2026</span>
+      </div>
+      <p>
+        Participated in volunteer meal service shifts at Philly House serving Philadelphia community members. Synthesized hands-on civic engagement into an academic social advocacy deliverable and public mural proposal examining structural solutions for deep poverty and housing insecurity.
+      </p>
+      <div class="skill-pills">
+        <span class="pill">Civic Action</span>
+        <span class="pill">Community Outreach</span>
+        <span class="pill">Public Advocacy</span>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Michael Lind. Portfolio designed for Game Design, Technical Systems & Software Engineering.</p>
+  </footer>
+
+  <script>
+    const summaries = {
+      systems: "Detail-oriented Systems & Operations specialist with an A.S. in Computer Science and foundational expertise in cross-platform hardware/software troubleshooting. Combines disciplined problem-solving, rapid incident triage, and clear communication to configure local server environments and support mission-critical infrastructure.",
+      data: "Meticulous data specialist highly proficient in relational database management, structured data analysis, and schema modeling. Leverages expertise in SQL, JSON dataset structuring, and automated scripting to ensure high-accuracy data processing, workflow optimization, and seamless data normalization.",
+      ops: "Dedicated operational support professional experienced in front-line technical assistance and high-volume communications. Proven track record in analytical customer support, rapid workflow troubleshooting, and maintaining 100% on-time fulfillment standards through empathetic problem-solving and strict logistics management."
+    };
+
+    function setSummary(type) {
+      document.getElementById('summaryText').textContent = summaries[type];
+      const buttons = document.querySelectorAll('.persona-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      
+      if (isDark) {
+        html.setAttribute('data-theme', 'light');
+        themeBtn.textContent = 'Theme: Light';
+      } else {
+        html.setAttribute('data-theme', 'dark');
+        themeBtn.textContent = 'Theme: Dark';
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technical Skills & Competencies | Michael Lind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #131c2e;
+      --bg-card: #182338;
+      --bg-card-hover: #1f2e48;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-rgb: 56, 189, 248;
+      --accent-hover: #0284c7;
+      --border: #23334d;
+      --border-focus: #38bdf8;
+      --badge-bg: #0f172a;
+      --badge-border: #23334d;
+      --code-bg: #090d16;
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --accent: #0284c7;
+      --accent-rgb: 2, 132, 199;
+      --accent-hover: #0369a1;
+      --border: #e2e8f0;
+      --border-focus: #0284c7;
+      --badge-bg: #f1f5f9;
+      --badge-border: #cbd5e1;
+      --code-bg: #f8fafc;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: var(--transition);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--accent);
+    }
+
+    .theme-toggle {
+      background: var(--badge-bg);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+    }
+
+    main {
+      flex: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 5rem;
+      width: 100%;
+    }
+
+    .page-header {
+      margin-bottom: 2.5rem;
+    }
+
+    .page-header .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-header h1 {
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 1rem;
+    }
+
+    .page-header p {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 800px;
+    }
+
+    .skills-summary-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .stat-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .stat-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stat-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .controls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .search-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem 0.75rem 2.75rem;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-input:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.15);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .filters-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .filter-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #0b0f19;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .skill-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      background-color: var(--bg-card-hover);
+      box-shadow: var(--shadow);
+    }
+
+    .cluster-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .cluster-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: rgba(var(--accent-rgb), 0.12);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .cluster-header h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .skill-item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .skill-entry {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .skill-entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .skill-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .skill-context-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      background: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .skill-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .project-footprint {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .footprint-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .footprint-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .footprint-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footprint-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .methods-section {
+      margin-top: 4rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+    }
+
+    .methods-section h2 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+    }
+
+    .methods-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .method-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+
+    .method-box h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent);
+    }
+
+    .method-box p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background-color: var(--bg-secondary);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-top: 4rem;
+    }
+
+    @media (max-width: 768px) {
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+      .controls-panel {
+        padding: 1rem;
+      }
+      .methods-section {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">Michael<span>.Lind</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="skills.html" class="active">Skills</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#education">Education</a>
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">Theme: Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="eyebrow">// Technical Matrix & Competencies</div>
+      <h1>Engineering, Design & Systems Skills</h1>
+      <p>A comprehensive inventory of programming languages, game engines, UI/UX pipelines, AI frameworks, and systems infrastructure.</p>
+    </section>
+
+    <!-- Summary Metrics -->
+    <div class="skills-summary-bar">
+      <div class="stat-card">
+        <span class="stat-title">Primary Focus</span>
+        <span class="stat-value">Game UI / Systems</span>
+        <span class="stat-desc">Drexel Game Design & Production track</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-title">Computer Science</span>
+        <span class="stat-value">A.S. Conferred</span>
+        <span class="stat-desc">CCP CS Graduate (3.8 / 4.0 GPA)</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-title">Architecture</span>
+        <span class="stat-value">Data-Driven</span>
+        <span class="stat-desc">Disk-is-source-of-truth, Room DB, JSON</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-title">Infrastructure</span>
+        <span class="stat-value">Linux & AI Servers</span>
+        <span class="stat-desc">Ubuntu, Docker, Tailscale, Ollama</span>
+      </div>
+    </div>
+
+    <!-- Search & Filter Controls -->
+    <div class="controls-panel">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="skillSearch" class="search-input" placeholder="Search skills by keyword, framework, or tool (e.g., Unity, C#, Python, Docker, Jetpack Compose)..." oninput="filterAndSearchSkills()" />
+      </div>
+      <div class="filters-wrapper">
+        <span class="filter-label">Filter domain:</span>
+        <button class="filter-btn active" data-filter="all" onclick="setSkillFilter('all')">All Domains</button>
+        <button class="filter-btn" data-filter="game-dev" onclick="setSkillFilter('game-dev')">Game Engine & UI/UX</button>
+        <button class="filter-btn" data-filter="programming" onclick="setSkillFilter('programming')">Languages & Scripting</button>
+        <button class="filter-btn" data-filter="systems-infra" onclick="setSkillFilter('systems-infra')">Infrastructure & AI</button>
+        <button class="filter-btn" data-filter="data-arch" onclick="setSkillFilter('data-arch')">Data & Relational DB</button>
+        <button class="filter-btn" data-filter="creative-audio" onclick="setSkillFilter('creative-audio')">Creative Art & Audio</button>
+      </div>
+    </div>
+
+    <!-- Skills Grid -->
+    <div class="skills-grid" id="skillsContainer">
+
+      <!-- Cluster 1: Game Development & UI/UX Engineering -->
+      <article class="skill-card" data-domain="game-dev" data-keywords="unity c# godot gdscript ui ux textmeshpro 9-slice pygame figma wireframing responsive canvas">
+        <div>
+          <div class="cluster-header">
+            <div class="cluster-icon">🎮</div>
+            <h2>Game Engines & UI/UX Engineering</h2>
+          </div>
+          <div class="skill-item-list">
+            <div class="skill-entry">
+              <div class="skill-entry-header">
+                <span class="skill-name">Unity 6 & C# UI Scripting</span>
+                <span class="skill-context-tag">Unity 6000.5+</span>
+              </div>
+              <p class="skill-desc">Engineered runtime theme swapping (<code>UIThemeController.cs</code>), tactile button scaling (<code>TactileUIButton.cs</code>), dynamic stat bars, and modal hierarchies.</p>
+            </div>
+            <div class="skill-entry">
+              <div class="skill-entry-header">
+                <span class="skill-name">9-Slice Slicing & Canvas Scaler</span>
+                <span class="skill-context-tag">Ergonomics</span>
+              </div>
+              <p class="skill-desc">Configured border insets (<code>Modal_WindowFrame_SLICED</code>) for scalable window overlays and 100% TextMeshPro exclusivity at 1920×1080.</p>
+            </div>
+            <div class="skill-entry">
+              <div class="skill-entry-header">
+                <span class="skill-name">Godot 4 & GDScript</span>
+                <span class="skill-context-tag">2D Systems</span>
+              </div>
+              <p class="skill-desc">Programmed grid controllers, tilemap layer transitions, and state solvers for 2D mystical puzzle mechanics.</p>
+            </div>
+          </div>
+        </div>
+        <div class="project-footprint">
+          <span class="footprint-label">Demonstrated In:</span>
+          <div class="footprint-links">
+            <a href="projects.html" class="footprint-chip">Big Biz Tycoon UI</a>
+            <a href="projects.html" class="footprint-chip">Arcane Alignment</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Cluster 2: Programming & Scripting Languages -->
+      <article class="skill-card" data-domain="programming" data-keywords="python kotlin java c# c++ javascript typescript html5 css3 bash shell scripting">
+        <div>
+          <div class="cluster-header">
+            <div class="cluster-icon">💻</div>
+            <h2>Programming & Scripting Languages</h2>
+          </div>
+          <div class="skill-item-list">
+            <div class="skill-entry">
+              <div class="skill-entry-header">
+                <span class="skill-name">Python 3</span>
+                <span class="skill-context-tag">Core Language</span>
+              </div>
+              <p class="skill-desc">Built multi-agent frameworks, CLI automation routines (PyAutoGUI), Pillow asset generators, and Tkinter GUI desktop tools.</p>
+            </div>
+            <div class="skill-entry">
+              <div class="skill-entry-header">
+                <span class="skill-name">Kotlin & Java</span>
+                <span class="skill-context-tag">Mobile / OOP</span>
+              </div>
+              <p class="skill-desc">Developed native Android applications using Jetpack Compose, Coroutines, Room persistence, and MVVM architecture.</p>
+            </div>
+            <div class="skill-entry">
+              <div class="skill-entry-header">
+                <span class="skill-name">C# & C++</span>
+                <span class="skill-context-tag">Systems / Unity</span>
+              </div>
+              <p class="skill-desc">Object-oriented architecture, component scripting, event delegates, and computer science systems foundations.</p>
+            </div>
+            <div class="skill-entry">
+              <div class="skill-entry-header">
+                <span class="skill-name">JavaScript (ES6+) & HTML5/CSS3</span>
+                <span class="skill-context-tag">Web Standards</span>
+              </div>
+              <p class="skill-desc">Vanilla DOM scripting, Web Audio API, Web Workers, CSS Grid, Flexbox, and CSS custom property theming.</p>
+            </div>
+          </div>
+        </div>
+        <div class="project-footprint">
+          <span class="footprint-label">Demonstrated In:</span>
+          <div class="footprint-links">
+            <a href="projects.html" class="footprint-chip">OmniSolve OS</a>
+            <a href="projects.html" class="footprint-chip">Truck Tracker</a>
+            <a href="projects.html" class="footprint-chip">Digital Divine Insight</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Cluster 3: Systems Administration & AI Orchestration -->
+      <article class="skill-card" data-domain="systems-infra" data-keywords="linux ubuntu server tailscale docker portainer ollama local llm systemd samba ssh homelab">
+        <div>
+          <div class="cluster-header">
+            <div class="cluster-icon">⚙️</div>
+            <h2>Infrastructure, Linux & AI Tooling</h2>
+          </div>
+          <div class="skill-item-list">
+            <div class="skill-entry">
+              <div class="skill-entry-header">
+                <span class="skill-name">Linux Server Administration</span>
+                <span class="skill-context-tag">Ubuntu Server</span>
+              </div>
+              <p class="skill-desc">Managed headless server instances, automated systemd service daemons, SSH tunnels, Samba shares, and fstab auto-mounts.</p>
+            </div>
+            <div class="skill-entry">
+              <div class="skill-entry-header">
+                <span class="skill-name">Tailscale Mesh VPN & Networking</span>
+                <span class="skill-context-tag">Secure Mesh</span>
+              </div>
+              <p class="skill-desc">Configured encrypted point-to-point network routing across mobile devices, workstations, and local servers.</p>
+            </div>
+            <div class="skill-entry">
+              <div class="skill-entry-header">
+                <span class="skill-name">Local LLMs & AI Orchestration</span>
+                <span class="skill-context-tag">Ollama / Agents</span>
+              </div>
+              <p class="skill-desc">Deployed local inference models via Ollama; orchestrated multi-agent execution loops with thermal telemetry.</p>
+            </div>
+            <div class="skill-entry">
+              <div class="skill-entry-header">
+                <span class="skill-name">Docker & Containerization</span>
+                <span class="skill-context-tag">Portainer</span>
+              </div>
+              <p class="skill-desc">Configured persistent containerized environments for internal tools and web hosting.</p>
+            </div>
+          </div>
+        </div>
+        <div class="project-footprint">
+          <span class="footprint-label">Demonstrated In:</span>
+          <div class="footprint-links">
+            <a href="projects.html" class="footprint-chip">Mainframe Server</a>
+            <a href="projects.html" class="footprint-chip">OmniSolve OS</a>
+            <a href="projects.html" class="footprint-chip">Freelance IT</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Cluster 4: Data Architecture & Relational Databases -->
+      <article class="skill-card" data-domain="data-arch" data-keywords="sql sqlite room database postgresql json schema normalization data modeling">
+        <div>
+          <div class="cluster-header">
+            <div class="cluster-icon">🗄️</div>
+            <h2>Data Modeling & Database Architecture</h2>
+          </div>
+          <div class="skill-item-list">
+            <div class="skill-entry">
+              <div class="skill-entry-header">
+                <span class="skill-name">Relational Database Design & SQL</span>
+                <span class="skill-context-tag">PostgreSQL / SQLite</span>
+              </div>
+              <p class="skill-desc">Structured normalized entity relationships, indexes, query optimization, and transaction constraints.</p>
+            </div>
+            <div class="skill-entry">
+              <div class="skill-entry-header">
+                <span class="skill-name">Android Room Database</span>
+                <span class="skill-context-tag">Kotlin Room DAOs</span>
+              </div>
+              <p class="skill-desc">Implemented local SQLite persistence layers with asynchronous DAOs, type converters, and LiveData state observers.</p>
+            </div>
+            <div class="skill-entry">
+              <div class="skill-entry-header">
+                <span class="skill-name">JSON Schema & Data Dictionaries</span>
+                <span class="skill-context-tag">State Models</span>
+              </div>
+              <p class="skill-desc">Architected normalized 78-item card databases with positional weighting, keyword tags, and context mappings.</p>
+            </div>
+          </div>
+        </div>
+        <div class="project-footprint">
+          <span class="footprint-label">Demonstrated In:</span>
+          <div class="footprint-links">
+            <a href="projects.html" class="footprint-chip">Truck Tracker</a>
+            <a href="projects.html" class="footprint-chip">Divine Insight Schema</a>
+            <a href="projects.html" class="footprint-chip">WilderChores</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Cluster 5: Creative Art, 3D & Audio Engineering -->
+      <article class="skill-card" data-domain="creative-audio" data-keywords="photoshop illustrator blender aseprite libresprite audition foley 3d printing sound design">
+        <div>
+          <div class="cluster-header">
+            <div class="cluster-icon">🎨</div>
+            <h2>Creative Design, 3D & Game Audio</h2>
+          </div>
+          <div class="skill-item-list">
+            <div class="skill-entry">
+              <div class="skill-entry-header">
+                <span class="skill-name">2D Pixel Art & Vector UI Design</span>
+                <span class="skill-context-tag">Aseprite / Photoshop</span>
+              </div>
+              <p class="skill-desc">Created 64+ custom UI sprites, 32×32 pixel icons, button states (default, hover, pressed), and vector HUD layouts.</p>
+            </div>
+            <div class="skill-entry">
+              <div class="skill-entry-header">
+                <span class="skill-name">Blender 3D Modeling & 3D Printing</span>
+                <span class="skill-context-tag">Low-Poly / CAD</span>
+              </div>
+              <p class="skill-desc">Modeled low-poly game assets and engineered 3D-printable components for physical board game redesigns.</p>
+            </div>
+            <div class="skill-entry">
+              <div class="skill-entry-header">
+                <span class="skill-name">Adobe Audition & Foley Sound Design</span>
+                <span class="skill-context-tag">Audio Mixing</span>
+              </div>
+              <p class="skill-desc">Engineered multi-bus track routing, sound cue cue sheets, frequency carving (EQ), and cinematic J-cut audio transitions.</p>
+            </div>
+          </div>
+        </div>
+        <div class="project-footprint">
+          <span class="footprint-label">Demonstrated In:</span>
+          <div class="footprint-links">
+            <a href="projects.html" class="footprint-chip">Big Biz Tycoon UI</a>
+            <a href="projects.html" class="footprint-chip">FFVIII Audio Trailer</a>
+            <a href="projects.html" class="footprint-chip">Shattered Fate</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Cluster 6: Operational & Analytical Competencies -->
+      <article class="skill-card" data-domain="systems-infra" data-keywords="it troubleshooting hardware diagnostics market analysis agile sprints customer support logistics">
+        <div>
+          <div class="cluster-header">
+            <div class="cluster-icon">📊</div>
+            <h2>Operations, Analytics & IT Support</h2>
+          </div>
+          <div class="skill-item-list">
+            <div class="skill-entry">
+              <div class="skill-entry-header">
+                <span class="skill-name">On-Site Technical & Hardware Triage</span>
+                <span class="skill-context-tag">Drexel Westphal</span>
+              </div>
+              <p class="skill-desc">Rapid on-site hardware troubleshooting, printer network diagnostics, workstation deployments, and user access management.</p>
+            </div>
+            <div class="skill-entry">
+              <div class="skill-entry-header">
+                <span class="skill-name">Multi-Variable Market Analytics</span>
+                <span class="skill-context-tag">AscentUP</span>
+              </div>
+              <p class="skill-desc">Analyzed financial product engagement data, synthesized findings in agile sprints, and built spreadsheet integrity models.</p>
+            </div>
+            <div class="skill-entry">
+              <div class="skill-entry-header">
+                <span class="skill-name">Digital Logistics & Inventory Databases</span>
+                <span class="skill-context-tag">Finders Keepers</span>
+              </div>
+              <p class="skill-desc">Managed real-time inventory databases, multi-channel fulfillment operations, and supply chain exception workflows.</p>
+            </div>
+          </div>
+        </div>
+        <div class="project-footprint">
+          <span class="footprint-label">Demonstrated In:</span>
+          <div class="footprint-links">
+            <a href="index.html#experience" class="footprint-chip">Westphal Dean's Office</a>
+            <a href="index.html#experience" class="footprint-chip">AscentUP</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Architectural Paradigms & Engineering Principles -->
+    <section class="methods-section">
+      <h2>Architectural Principles & Workflows</h2>
+      <div class="methods-grid">
+        <div class="method-box">
+          <h3>Disk-as-Source-of-Truth</h3>
+          <p>Architecting persistent systems where state is preserved in human-readable, validated JSON or local databases, preventing state desync across daemons and game loops.</p>
+        </div>
+        <div class="method-box">
+          <h3>Analytical Persona Optimization</h3>
+          <p>Designing user interfaces specifically to eliminate cognitive friction, grouping critical telemetry and minimizing navigational depth for systems-heavy games.</p>
+        </div>
+        <div class="method-box">
+          <h3>Agile Iteration & Usability Audits</h3>
+          <p>Validating features through formal task-based user testing, rubric scorecards, and iterative ergonomic improvements across UI hierarchies.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Michael Lind. Portfolio designed for Game Design, Technical Systems & Software Engineering.</p>
+  </footer>
+
+  <script>
+    let activeDomain = 'all';
+
+    function setSkillFilter(domain) {
+      activeDomain = domain;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-filter') === domain);
+      });
+      filterAndSearchSkills();
+    }
+
+    function filterAndSearchSkills() {
+      const searchTerm = document.getElementById('skillSearch').value.toLowerCase().trim();
+      const cards = document.querySelectorAll('.skill-card');
+
+      cards.forEach(card => {
+        const domain = card.getAttribute('data-domain');
+        const keywords = card.getAttribute('data-keywords') || '';
+        const cardText = card.innerText.toLowerCase();
+
+        const matchesDomain = (activeDomain === 'all' || domain === activeDomain);
+        const matchesSearch = searchTerm === '' || cardText.includes(searchTerm) || keywords.includes(searchTerm);
+
+        if (matchesDomain && matchesSearch) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      
+      if (isDark) {
+        html.setAttribute('data-theme', 'light');
+        themeBtn.textContent = 'Theme: Light';
+      } else {
+        html.setAttribute

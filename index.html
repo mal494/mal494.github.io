@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Michael Lind | Technical Game Designer & Systems Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #131c2e;
+      --bg-card: #182338;
+      --bg-card-hover: #1f2e48;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-rgb: 56, 189, 248;
+      --accent-hover: #0284c7;
+      --border: #23334d;
+      --border-focus: #38bdf8;
+      --badge-bg: #0f172a;
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --accent: #0284c7;
+      --accent-rgb: 2, 132, 199;
+      --accent-hover: #0369a1;
+      --border: #e2e8f0;
+      --border-focus: #0284c7;
+      --badge-bg: #f1f5f9;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: var(--transition);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--accent);
+    }
+
+    .theme-toggle {
+      background: var(--badge-bg);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem 3.5rem;
+    }
+
+    .hero-tag {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      font-size: 0.9rem;
+      margin-bottom: 0.75rem;
+      display: inline-block;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      max-width: 780px;
+      margin-bottom: 2rem;
+      line-height: 1.65;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #0b0f19;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      background-color: transparent;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--bg-secondary);
+      border-color: var(--accent);
+    }
+
+    section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+    }
+
+    .section-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .section-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      background-color: var(--bg-card-hover);
+      box-shadow: var(--shadow);
+    }
+
+    .card-category {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+      flex-grow: 1;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      background-color: var(--badge-bg);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      color: var(--text-secondary);
+    }
+
+    .card-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .pillar-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+    }
+
+    .pillar-box h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--accent);
+    }
+
+    .pillar-box p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background-color: var(--bg-secondary);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .grid, .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">Michael<span>.Lind</span></a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="skills.html">Skills</a>
+        <a href="experience.html">Experience</a>
+        <a href="education.html">Education</a>
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">Theme: Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="hero-tag">// Technical Game Designer & Systems Architect</span>
+      <h1>Building structured game systems, responsive interfaces, and automated workflows.</h1>
+      <p>
+        B.S. in Game Design & Production candidate at Drexel University with an A.S. in Computer Science. Focused on technical UI/UX engineering, data-driven architecture, and multi-agent AI tooling.
+      </p>
+      <div class="hero-cta">
+        <a href="projects.html" class="btn btn-primary">Explore All Projects</a>
+        <a href="skills.html" class="btn btn-outline">View Technical Skills</a>
+        <a href="experience.html" class="btn btn-outline">Review Experience</a>
+      </div>
+    </section>
+
+    <!-- Core Pillars -->
+    <section>
+      <div class="section-header">
+        <div>
+          <h2>Core Architectural Pillars</h2>
+          <p>The engineering principles that guide my technical design and software workflows.</p>
+        </div>
+      </div>
+      <div class="pillars-grid">
+        <div class="pillar-box">
+          <h3>01. UI/UX Ergonomics</h3>
+          <p>Centralizing telemetry, eliminating navigation friction, and designing high-readability interfaces for data-dense simulations.</p>
+        </div>
+        <div class="pillar-box">
+          <h3>02. Data-Driven Schemas</h3>
+          <p>Structuring systems using normalized JSON and SQLite architectures where persistent state remains the single source of truth.</p>
+        </div>
+        <div class="pillar-box">
+          <h3>03. Automation & AI</h3>
+          <p>Deploying local LLM pipelines and Linux daemon services to automate asset pipelines and operational workflows.</p>
+        </div>
+        <div class="pillar-box">
+          <h3>04. High-Reliability Ops</h3>
+          <p>Disciplined on-site troubleshooting, server uptime maintenance, and structured quantitative market analysis.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Preview -->
+    <section>
+      <div class="section-header">
+        <div>
+          <h2>Featured Work</h2>
+          <p>Highlights across game systems, interactive data engines, and AI orchestration.</p>
+        </div>
+        <a href="projects.html" class="section-link">View Full Portfolio &rarr;</a>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div>
+            <div class="card-category">Game UI/UX • Unity 6 / C#</div>
+            <h3>Big Biz Tycoon UI Redesign</h3>
+            <p>Dual-theme modernization (Modern SaaS vs. Windows 95) with 64 custom sprites, 9-slice modal frames, and runtime theme switching.</p>
+            <div class="tag-list">
+              <span class="tag">Unity 6</span>
+              <span class="tag">C#</span>
+              <span class="tag">TextMeshPro</span>
+            </div>
+          </div>
+          <a href="projects.html" class="card-link">View Case Study &rarr;</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-category">Interactive Data Engine • JS / Web</div>
+            <h3>Digital Divine Insight</h3>
+            <p>Interactive tarot engine powered by normalized 78-card JSON dictionaries and weighted tag calculation algorithms.</p>
+            <div class="tag-list">
+              <span class="tag">JavaScript</span>
+              <span class="tag">JSON Schema</span>
+              <span class="tag">Web Audio</span>
+            </div>
+          </div>
+          <a href="projects.html" class="card-link">View Architecture &rarr;</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-category">AI Orchestration • Python / Linux</div>
+            <h3>OmniSolve OS</h3>
+            <p>Multi-agent AI orchestration framework leveraging local Ollama LLMs and systemd background daemons.</p>
+            <div class="tag-list">
+              <span class="tag">Python</span>
+              <span class="tag">Ollama</span>
+              <span class="tag">systemd</span>
+            </div>
+          </div>
+          <a href="projects.html" class="card-link">View Architecture &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Michael Lind. Portfolio designed for Game Design, Technical Systems & Software Engineering.</p>
+  </footer>
+
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      
+      if (isDark) {
+        html.setAttribute('data-theme', 'light');
+        themeBtn.textContent = 'Theme: Light';
+      } else {
+        html.setAttribute('data-theme', 'dark');
+        themeBtn.textContent = 'Theme: Dark';
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic Background & Education | Michael Lind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #131c2e;
+      --bg-card: #182338;
+      --bg-card-hover: #1f2e48;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-rgb: 56, 189, 248;
+      --accent-hover: #0284c7;
+      --border: #23334d;
+      --border-focus: #38bdf8;
+      --badge-bg: #0f172a;
+      --badge-border: #23334d;
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --accent: #0284c7;
+      --accent-rgb: 2, 132, 199;
+      --accent-hover: #0369a1;
+      --border: #e2e8f0;
+      --border-focus: #0284c7;
+      --badge-bg: #f1f5f9;
+      --badge-border: #cbd5e1;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: var(--transition);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--accent);
+    }
+
+    .theme-toggle {
+      background: var(--badge-bg);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+    }
+
+    main {
+      flex: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 5rem;
+      width: 100%;
+    }
+
+    .page-header {
+      margin-bottom: 2.5rem;
+    }
+
+    .page-header .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-header h1 {
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 1rem;
+    }
+
+    .page-header p {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 800px;
+    }
+
+    .edu-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .edu-stat-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .edu-stat-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .edu-stat-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .edu-stat-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-title span {
+      color: var(--accent);
+    }
+
+    .degree-showcase {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .degree-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .degree-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+      background: var(--bg-card-hover);
+    }
+
+    .degree-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .degree-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .institution-tag {
+      font-size: 1.1rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .degree-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      background: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      color: var(--accent);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .degree-desc {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 1.75rem;
+      max-width: 900px;
+    }
+
+    .course-cluster {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cluster-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 1rem;
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .course-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .course-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .course-focus {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .academic-deliverables {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .deliverable-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-right: 0.5rem;
+    }
+
+    .deliverable-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      background: var(--badge-bg);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .deliverable-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .coursework-section {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .coursework-section h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .coursework-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .coursework-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .coursework-box h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .coursework-box p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background-color: var(--bg-secondary);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .degree-card {
+        padding: 1.5rem;
+      }
+      .coursework-section {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">Michael<span>.Lind</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="skills.html">Skills</a>
+        <a href="experience.html">Experience</a>
+        <a href="education.html" class="active">Education</a>
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">Theme: Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="eyebrow">// Academic Foundations & Degrees</div>
+      <h1>Higher Education & Academic Milestones</h1>
+      <p>Formal academic training spanning Computer Science, Game Design & Production, and technical systems engineering.</p>
+    </section>
+
+    <!-- Summary Stats -->
+    <div class="edu-summary-grid">
+      <div class="edu-stat-card">
+        <span class="edu-stat-title">Bachelor's Track</span>
+        <span class="edu-stat-value">Drexel Univ.</span>
+        <span class="edu-stat-desc">B.S. Game Design & Production (Co-op)</span>
+      </div>
+      <div class="edu-stat-card">
+        <span class="edu-stat-title">Associate Degree</span>
+        <span class="edu-stat-value">3.8 / 4.0 GPA</span>
+        <span class="edu-stat-desc">A.S. Computer Science (Conferred May 2025)</span>
+      </div>
+      <div class="edu-stat-card">
+        <span class="edu-stat-title">Specialization</span>
+        <span class="edu-stat-value">UI & Systems</span>
+        <span class="edu-stat-desc">Logic Architecture & Technical Ergonomics</span>
+      </div>
+      <div class="edu-stat-card">
+        <span class="edu-stat-title">Prior Credential</span>
+        <span class="edu-stat-value">4.0 / 4.0 GPA</span>
+        <span class="edu-stat-desc">Dental Assisting Certificate (Conferred 2015)</span>
+      </div>
+    </div>
+
+    <!-- Degrees Showcase -->
+    <h2 class="section-title"><span>01.</span> University Degrees & Programs</h2>
+    <div class="degree-showcase">
+
+      <!-- Drexel University -->
+      <article class="degree-card">
+        <div class="degree-header">
+          <div>
+            <h3 class="degree-title">Bachelor of Science in Game Design and Production</h3>
+            <div class="institution-tag">Drexel University — Antoinette Westphal College of Media Arts & Design</div>
+          </div>
+          <span class="degree-badge">Expected June 2029 • 4-Year / 1 Co-op Track</span>
+        </div>
+        <p class="degree-desc">
+          Enrolled in a rigorous, production-oriented game development curriculum emphasizing technical systems design, user interface architecture, engine scripting (Unity 6 & C#), dynamic audio implementation, and collaborative studio milestones.
+        </p>
+
+        <div class="course-cluster">
+          <div class="cluster-title">Key Academic Focus Areas & Coursework</div>
+          <div class="courses-grid">
+            <div class="course-item">
+              <span class="course-name">Game UI & Ergonomics (GMAP 112/211)</span>
+              <span class="course-focus">UI/UX audits, dual-theme runtime controllers, TextMeshPro standardization, and usability testing.</span>
+            </div>
+            <div class="course-item">
+              <span class="course-name">Game Audio & Foley Design</span>
+              <span class="course-focus">Multitrack frequency carving, J-cut audio transitions, Foley recording, and sound cue sheets in Adobe Audition.</span>
+            </div>
+            <div class="course-item">
+              <span class="course-name">Technical Design & 2D Engines</span>
+              <span class="course-focus">Grid controllers, state machines, tilemaps, and turn-based mechanics in Godot 4 & Pygame.</span>
+            </div>
+            <div class="course-item">
+              <span class="course-name">Physical Game Systems & Prototyping</span>
+              <span class="course-focus">Board game component redesign, photobashing, pixel art, and 3D printing in Blender.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="academic-deliverables">
+          <span class="deliverable-label">Featured Course Projects:</span>
+          <a href="projects.html" class="deliverable-chip">Big Biz Tycoon UI (GMAP 112/211)</a>
+          <a href="projects.html" class="deliverable-chip">FFVIII Trailer Audio</a>
+          <a href="projects.html" class="deliverable-chip">Arcane Alignment (Godot 4)</a>
+          <a href="projects.html" class="deliverable-chip">Civic Social Issue Project</a>
+        </div>
+      </article>
+
+      <!-- Community College of Philadelphia -->
+      <article class="degree-card">
+        <div class="degree-header">
+          <div>
+            <h3 class="degree-title">Associate of Science in Computer Science</h3>
+            <div class="institution-tag">Community College of Philadelphia</div>
+          </div>
+          <span class="degree-badge">Conferred May 2025 • GPA: 3.8 / 4.0</span>
+        </div>
+        <p class="degree-desc">
+          Completed comprehensive foundational computer science coursework with high honors, gaining deep technical expertise in algorithmic complexity, low-level system memory management, relational database normalization, and operating system principles.
+        </p>
+
+        <div class="course-cluster">
+          <div class="cluster-title">Foundational Computer Science Syllabus</div>
+          <div class="courses-grid">
+            <div class="course-item">
+              <span class="course-name">Data Structures & Algorithms</span>
+              <span class="course-focus">Time/space complexity (Big-O), binary search trees, hash maps, sorting algorithms, and graph traversals.</span>
+            </div>
+            <div class="course-item">
+              <span class="course-name">Computer Architecture</span>
+              <span class="course-focus">CPU registers, assembly logic, instruction pipelining, caching hierarchies, and binary arithmetic.</span>
+            </div>
+            <div class="course-item">
+              <span class="course-name">Operating Systems Concepts</span>
+              <span class="course-focus">Process scheduling, thread synchronization, deadlocks, POSIX syscalls, and virtual memory management.</span>
+            </div>
+            <div class="course-item">
+              <span class="course-name">Relational Database Systems</span>
+              <span class="course-focus">Schema normalization (1NF–3NF/BCNF), SQL query optimization, indexes, and ACID transactions.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="academic-deliverables">
+          <span class="deliverable-label">Applied Core Disciplines:</span>
+          <span class="deliverable-chip">Discrete Mathematics</span>
+          <span class="deliverable-chip">C / C++ Foundations</span>
+          <span class="deliverable-chip">OOP in Java</span>
+          <span class="deliverable-chip">Relational SQL</span>
+        </div>
+      </article>
+
+      <!-- Everest Institute -->
+      <article class="degree-card">
+        <div class="degree-header">
+          <div>
+            <h3 class="degree-title">Dental Assisting Certificate</h3>
+            <div class="institution-tag">Everest Institute</div>
+          </div>
+          <span class="degree-badge">Conferred 2015 • GPA: 4.0 / 4.0</span>
+        </div>
+        <p class="degree-desc">
+          Rigorous clinical training emphasizing sterile operational standards, precise patient data logging, medical records compliance, and high-reliability teamwork under strict procedural protocols.
+        </p>
+      </article>
+
+    </div>
+
+    <!-- Coursework Matrix -->
+    <section class="coursework-section">
+      <h2>Integration of CS Foundations & Game Production</h2>
+      <p style="color: var(--text-secondary); max-width: 800px;">How computer science theory directly informs game UI/UX ergonomics and interactive data architectures.</p>
+      
+      <div class="coursework-grid">
+        <div class="coursework-box">
+          <h3>Relational Schemas in Game State</h3>
+          <p>Applying database normalization principles to game asset dictionaries (e.g. <code>deck-data.json</code>) to prevent redundant state desync and facilitate modular asset generation.</p>
+        </div>
+        <div class="coursework-box">
+          <h3>Engine UI Optimization</h3>
+          <p>Leveraging memory hierarchy concepts and 9-slice mesh layouts to eliminate UI redraw bottlenecks and maintain consistent 60+ FPS in Unity and Godot canvas hierarchies.</p>
+        </div>
+        <div class="coursework-box">
+          <h3>Empirical Usability Validation</h3>
+          <p>Structuring UI redesign milestones with quantitative task analysis, user personas (<em>Analytical Optimizer</em>), and formal rubric verification.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Michael Lind. Portfolio designed for Game Design, Technical Systems & Software Engineering.</p>
+  </footer>
+
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      
+      if (isDark) {
+        html.setAttribute('data-theme', 'light');
+        themeBtn.textContent = 'Theme: Light';
+      } else {
+        html.setAttribute('data-theme', 'dark');
+        themeBtn.textContent = 'Theme: Dark';
+      }
+    }
+  </script>
+</body>
+</html>
